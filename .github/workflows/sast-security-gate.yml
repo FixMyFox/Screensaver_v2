@@ -56,8 +56,11 @@ jobs:
         if: steps.analyze.outcome == 'success'
         run: |
           mkdir -p reports
-          plog-converter -t sarif,txt,totals -m CWE,OWASP -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" -o reports pvs-report.json
-          cat reports/*.txt || true
+          plog-converter -t sarif -m cwe owasp -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" -o reports/pvs-report.sarif pvs-report.json
+          plog-converter -t errorfile -m cwe owasp -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" -o reports/pvs-report.txt pvs-report.json
+          plog-converter -t totals -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" -o reports/pvs-totals.txt pvs-report.json
+          cat reports/pvs-totals.txt || true
+          cat reports/pvs-report.txt || true
           rm -f pvs-settings.xml
 
       - name: Upload SAST reports artifact
@@ -71,13 +74,13 @@ jobs:
         run: |
           mkdir -p gate-report
           set +e
-          plog-converter -t txt -m CWE,OWASP -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" --filterCWE ALL --indicateWarnings -o gate-report pvs-report.json
+          plog-converter -t errorfile -m cwe owasp -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" --filterCWE ALL --indicateWarnings -o gate-report/cwe-defects.txt pvs-report.json
           GATE_EXIT=$?
           set -e
           echo "PlogConverter Security Gate exit code: $GATE_EXIT"
           if [ "$GATE_EXIT" -eq 2 ]; then
             echo "::error::Security Gate failed: PVS-Studio detected defects classified in CWE!"
-            cat gate-report/*.txt || true
+            cat gate-report/cwe-defects.txt || true
             exit 1
           elif [ "$GATE_EXIT" -ne 0 ]; then
             echo "::error::PlogConverter failed with exit code $GATE_EXIT"

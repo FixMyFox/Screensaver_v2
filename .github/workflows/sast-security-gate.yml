@@ -27,7 +27,7 @@ jobs:
       - name: Install PVS-Studio (.NET)
         run: |
           wget -q -O - https://files.pvs-studio.com/etc/pubkey.txt | sudo gpg --dearmor -o /usr/share/keyrings/pvs-studio-archive-keyring.gpg
-          echo "deb [signed-by=/usr/share/keyrings/pvs-studio-archive-keyring.gpg] https://files.pvs-studio.com/deb stable main" | sudo tee /etc/apt/sources.list.d/viva64.list
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/pvs-studio-archive-keyring.gpg] https://files.pvs-studio.com/deb viva64-release pvs-studio" | sudo tee /etc/apt/sources.list.d/viva64.list
           sudo apt-get update
           sudo apt-get install -y pvs-studio pvs-studio-dotnet
 
@@ -49,11 +49,12 @@ jobs:
           EOF
 
       - name: Run PVS-Studio static analysis
+        id: analyze
         run: |
           pvs-studio-dotnet -t Screensaver_v2.sln -o pvs-report.json -s pvs-settings.xml --securityRelatedIssues -r
 
       - name: Generate full SARIF and text reports
-        if: always()
+        if: steps.analyze.outcome == 'success'
         run: |
           mkdir -p reports
           plog-converter -t sarif,txt,totals -m CWE,OWASP -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" -o reports pvs-report.json
@@ -61,7 +62,7 @@ jobs:
           rm -f pvs-settings.xml
 
       - name: Upload SAST reports artifact
-        if: always()
+        if: steps.analyze.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: pvs-studio-reports

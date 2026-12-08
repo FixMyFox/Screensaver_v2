@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://bq21s8u4k1cdg"]
+
+[ext_resource type="Script" path="res://RegularCloud.cs" id="1_7vxke"]
+[ext_resource type="Texture2D" uid="uid://bpycc5juwkmcg" path="res://Assets/Textures/Clouds/regular_cloud.png" id="1_f7uwu"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uerly"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(4, 4, 4)
+emission_shape = 3
+emission_box_extents = Vector3(12, 6, 12)
+gravity = Vector3(0, 98, 0)
+linear_accel_min = -2.23517e-06
+linear_accel_max = 0.999998
+radial_accel_min = -2.23517e-06
+radial_accel_max = -2.23517e-06
+scale_min = 9.0
+scale_max = 9.0
+
+[node name="RegularCloud" type="GPUParticles2D"]
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_uerly")
+texture = ExtResource("1_f7uwu")
+lifetime = 2.0
+speed_scale = 50.0
+fixed_fps = 60
+collision_base_size = 100.11
+trail_lifetime = 1.0
+script = ExtResource("1_7vxke")

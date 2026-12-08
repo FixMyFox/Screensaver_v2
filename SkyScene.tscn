@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3 uid="uid://bun8l3pok0vhr"]
+
+[ext_resource type="Script" path="res://SkyController.cs" id="1_m0xl0"]
+[ext_resource type="PackedScene" uid="uid://chljck8sxqhps" path="res://StormCloudParticles.tscn" id="1_tki2n"]
+[ext_resource type="PackedScene" uid="uid://bq21s8u4k1cdg" path="res://RegularCloudParticles.tscn" id="3_n5o8m"]
+[ext_resource type="PackedScene" uid="uid://ciuof5m2fi0av" path="res://Sun.tscn" id="4_ixybk"]
+[ext_resource type="PackedScene" uid="uid://d170caicnnaf5" path="res://Moon.tscn" id="5_mbc6j"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nkfo6"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kivrf"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="StormCloud" parent="." instance=ExtResource("1_tki2n")]
+process_material = SubResource("ParticleProcessMaterial_nkfo6")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0295323, 0, 0.297819, 1)
+script = ExtResource("1_m0xl0")
+
+[node name="RegularCloud" parent="." instance=ExtResource("3_n5o8m")]
+process_material = SubResource("ParticleProcessMaterial_kivrf")
+
+[node name="Moon" parent="." instance=ExtResource("5_mbc6j")]
+
+[node name="Sun" parent="." instance=ExtResource("4_ixybk")]

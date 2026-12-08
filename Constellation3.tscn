@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://behcwhv5vdnut"]
+
+[ext_resource type="Script" path="res://Constellation.cs" id="1_rpb4m"]
+[ext_resource type="Texture2D" uid="uid://c8n5d3n177gad" path="res://Assets/Textures/Stars/neko.png" id="2_ch4af"]
+
+[node name="Constellation" type="Node2D"]
+script = ExtResource("1_rpb4m")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("2_ch4af")

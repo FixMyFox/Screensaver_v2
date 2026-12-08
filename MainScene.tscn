@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bou0t2ubb0s7r"]
+
+[ext_resource type="PackedScene" uid="uid://bun8l3pok0vhr" path="res://SkyScene.tscn" id="1_nsp12"]
+
+[node name="Node" type="Node"]
+
+[node name="Node2D" parent="." instance=ExtResource("1_nsp12")]
+modulate = Color(1, 1, 1, 0.196078)

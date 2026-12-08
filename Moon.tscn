@@ -1,0 +1,73 @@
+[gd_scene load_steps=12 format=3 uid="uid://d170caicnnaf5"]
+
+[ext_resource type="Texture2D" uid="uid://c7qkpact8ynf7" path="res://Assets/Textures/SkyBodies/moon.png" id="1_jki3y"]
+[ext_resource type="Script" path="res://Moon.cs" id="2_o64rg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7juwi"]
+atlas = ExtResource("1_jki3y")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iwjti"]
+atlas = ExtResource("1_jki3y")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmmjn"]
+atlas = ExtResource("1_jki3y")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t27ag"]
+atlas = ExtResource("1_jki3y")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_divfs"]
+atlas = ExtResource("1_jki3y")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i630o"]
+atlas = ExtResource("1_jki3y")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81mf5"]
+atlas = ExtResource("1_jki3y")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tknvr"]
+atlas = ExtResource("1_jki3y")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_84vdc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7juwi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iwjti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xmmjn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t27ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_divfs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i630o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81mf5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tknvr")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[node name="Moon" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_84vdc")
+animation = &"idle"
+script = ExtResource("2_o64rg")

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3ymr503f7hos"]
+
+[ext_resource type="Texture2D" uid="uid://ds6uqtrf2hqor" path="res://Assets/Textures/Stars/FallingStar.png" id="1_6240t"]
+[ext_resource type="Script" path="res://FallingStar.cs" id="1_wdfaj"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_wdfaj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_6240t")

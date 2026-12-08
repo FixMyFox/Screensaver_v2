@@ -1,0 +1,176 @@
+[gd_scene load_steps=26 format=3 uid="uid://cnk7gep7nfv61"]
+
+[ext_resource type="Texture2D" uid="uid://bq5qc7bbc45jo" path="res://Assets/Textures/Clouds/lightning.png" id="1_ns626"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opaf8"]
+atlas = ExtResource("1_ns626")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7uek"]
+atlas = ExtResource("1_ns626")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_buo4w"]
+atlas = ExtResource("1_ns626")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bbgf"]
+atlas = ExtResource("1_ns626")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7ytg"]
+atlas = ExtResource("1_ns626")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4x16m"]
+atlas = ExtResource("1_ns626")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jevyp"]
+atlas = ExtResource("1_ns626")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdb2t"]
+atlas = ExtResource("1_ns626")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnxbx"]
+atlas = ExtResource("1_ns626")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3yjyn"]
+atlas = ExtResource("1_ns626")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkack"]
+atlas = ExtResource("1_ns626")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1hxj"]
+atlas = ExtResource("1_ns626")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwmh6"]
+atlas = ExtResource("1_ns626")
+region = Rect2(768, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjf4u"]
+atlas = ExtResource("1_ns626")
+region = Rect2(832, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rm8nj"]
+atlas = ExtResource("1_ns626")
+region = Rect2(896, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rn7ud"]
+atlas = ExtResource("1_ns626")
+region = Rect2(960, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gswyl"]
+atlas = ExtResource("1_ns626")
+region = Rect2(1024, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ltue0"]
+atlas = ExtResource("1_ns626")
+region = Rect2(1088, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epna5"]
+atlas = ExtResource("1_ns626")
+region = Rect2(1152, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xefc3"]
+atlas = ExtResource("1_ns626")
+region = Rect2(1216, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfkbr"]
+atlas = ExtResource("1_ns626")
+region = Rect2(1280, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qg04t"]
+atlas = ExtResource("1_ns626")
+region = Rect2(1344, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ampg"]
+atlas = ExtResource("1_ns626")
+region = Rect2(1408, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wtdaw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_opaf8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7uek")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_buo4w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8bbgf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7ytg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4x16m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jevyp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdb2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xnxbx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3yjyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lkack")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1hxj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gwmh6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjf4u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rm8nj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rn7ud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gswyl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ltue0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epna5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xefc3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jfkbr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qg04t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ampg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 24.0
+}]
+
+[node name="lightning" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_wtdaw")
+autoplay = "default"

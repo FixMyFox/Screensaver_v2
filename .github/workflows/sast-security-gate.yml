@@ -1,0 +1,86 @@
+name: SAST Security Gate (PVS-Studio)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  sast-pvs-studio:
+    name: Build & PVS-Studio Security Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore and build solution
+        run: dotnet build Screensaver_v2.sln --configuration Debug
+
+      - name: Install PVS-Studio (.NET)
+        run: |
+          wget -q -O - https://files.pvs-studio.com/etc/pubkey.txt | sudo gpg --dearmor -o /usr/share/keyrings/pvs-studio-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/pvs-studio-archive-keyring.gpg] https://files.pvs-studio.com/deb stable main" | sudo tee /etc/apt/sources.list.d/viva64.list
+          sudo apt-get update
+          sudo apt-get install -y pvs-studio pvs-studio-dotnet
+
+      - name: Configure PVS-Studio credentials & rules
+        env:
+          PVS_USERNAME: ${{ secrets.PVS_USERNAME }}
+          PVS_KEY: ${{ secrets.PVS_KEY }}
+        run: |
+          cat > pvs-settings.xml << EOF
+          <?xml version="1.0" encoding="utf-8"?>
+          <ApplicationSettings xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <UserName>${PVS_USERNAME}</UserName>
+            <SerialNumber>${PVS_KEY}</SerialNumber>
+            <DisableFails>false</DisableFails>
+            <DisableGAAnalysisCs>false</DisableGAAnalysisCs>
+            <DisableOPAnalysisCs>false</DisableOPAnalysisCs>
+            <DisableOWASPAnalysisCs>false</DisableOWASPAnalysisCs>
+          </ApplicationSettings>
+          EOF
+
+      - name: Run PVS-Studio static analysis
+        run: |
+          pvs-studio-dotnet -t Screensaver_v2.sln -o pvs-report.json -s pvs-settings.xml --securityRelatedIssues -r
+
+      - name: Generate full SARIF and text reports
+        if: always()
+        run: |
+          mkdir -p reports
+          plog-converter -t sarif,txt,totals -m CWE,OWASP -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" -o reports pvs-report.json
+          cat reports/*.txt || true
+          rm -f pvs-settings.xml
+
+      - name: Upload SAST reports artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pvs-studio-reports
+          path: reports/
+
+      - name: Security Gate (Fail on CWE defects)
+        run: |
+          mkdir -p gate-report
+          set +e
+          plog-converter -t txt -m CWE,OWASP -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" --filterCWE ALL --indicateWarnings -o gate-report pvs-report.json
+          GATE_EXIT=$?
+          set -e
+          echo "PlogConverter Security Gate exit code: $GATE_EXIT"
+          if [ "$GATE_EXIT" -eq 2 ]; then
+            echo "::error::Security Gate failed: PVS-Studio detected defects classified in CWE!"
+            cat gate-report/*.txt || true
+            exit 1
+          elif [ "$GATE_EXIT" -ne 0 ]; then
+            echo "::error::PlogConverter failed with exit code $GATE_EXIT"
+            exit "$GATE_EXIT"
+          fi
+          echo "Security Gate passed: no CWE defects found."

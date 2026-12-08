@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://en180ve55isf"]
+
+[ext_resource type="Script" path="res://Constellation.cs" id="1_07rul"]
+[ext_resource type="Texture2D" uid="uid://bm271m0ivw8ie" path="res://Assets/Textures/Stars/taurus.png" id="2_ab7ee"]
+
+[node name="Constellation" type="Node2D"]
+script = ExtResource("1_07rul")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_ab7ee")

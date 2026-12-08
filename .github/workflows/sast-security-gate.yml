@@ -50,7 +50,15 @@ jobs:
       - name: Run PVS-Studio static analysis
         id: analyze
         run: |
+          set +e
           pvs-studio-dotnet -t Screensaver_v2.sln -o pvs-report.json -s pvs-settings.xml --securityRelatedIssues -r
+          PVS_EXIT=$?
+          set -e
+          echo "pvs-studio-dotnet exit code: $PVS_EXIT"
+          # Exit code 8 on Linux indicates warnings were found; pass to Security Gate for CWE evaluation
+          if [ "$PVS_EXIT" -ne 0 ] && [ "$PVS_EXIT" -ne 8 ]; then
+            exit "$PVS_EXIT"
+          fi
 
       - name: Generate full SARIF and text reports
         if: steps.analyze.outcome == 'success'

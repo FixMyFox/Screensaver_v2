@@ -36,11 +36,10 @@ jobs:
           PVS_USERNAME: ${{ secrets.PVS_USERNAME }}
           PVS_KEY: ${{ secrets.PVS_KEY }}
         run: |
+          pvs-studio-analyzer credentials "${PVS_USERNAME}" "${PVS_KEY}"
           cat > pvs-settings.xml << EOF
           <?xml version="1.0" encoding="utf-8"?>
           <ApplicationSettings xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-            <UserName>${PVS_USERNAME}</UserName>
-            <SerialNumber>${PVS_KEY}</SerialNumber>
             <DisableFails>false</DisableFails>
             <DisableGAAnalysisCs>false</DisableGAAnalysisCs>
             <DisableOPAnalysisCs>false</DisableOPAnalysisCs>

@@ -56,8 +56,8 @@ jobs:
         if: steps.analyze.outcome == 'success'
         run: |
           mkdir -p reports
-          plog-converter -t sarif -m cwe owasp -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" -o reports/pvs-report.sarif pvs-report.json
-          plog-converter -t errorfile -m cwe owasp -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" -o reports/pvs-report.txt pvs-report.json
+          plog-converter -t sarif -m cwe -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" -o reports/pvs-report.sarif pvs-report.json
+          plog-converter -t errorfile -m cwe -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" -o reports/pvs-report.txt pvs-report.json
           plog-converter -t totals -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" -o reports/pvs-totals.txt pvs-report.json
           cat reports/pvs-totals.txt || true
           cat reports/pvs-report.txt || true
@@ -74,7 +74,7 @@ jobs:
         run: |
           mkdir -p gate-report
           set +e
-          plog-converter -t errorfile -m cwe owasp -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" --filterCWE ALL --indicateWarnings -o gate-report/cwe-defects.txt pvs-report.json
+          plog-converter -t errorfile -m cwe -a "GA:1,2,3;OP:1,2,3;OWASP:1,2,3;CS:1,2,3" --filterCWE ALL --indicateWarnings -o gate-report/cwe-defects.txt pvs-report.json
           GATE_EXIT=$?
           set -e
           echo "PlogConverter Security Gate exit code: $GATE_EXIT"
